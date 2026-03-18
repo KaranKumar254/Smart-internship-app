@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Add' if mode == 'new' else 'Edit' }} Internship · Admin{% endblock %}
+{% block page_title %}Admin{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ 'Add new internship' if mode == 'new' else 'Edit internship' }}</h1>
+    <p class="muted">Maintain the internships catalog.</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="post" class="form" data-loading>
+    <div class="grid-2">
+      <div class="field">
+        <label>Title</label>
+        <input class="input" name="title" value="{{ internship.title if internship else '' }}" placeholder="Software Engineering Intern" required />
+      </div>
+      <div class="field">
+        <label>Company</label>
+        <input class="input" name="company" value="{{ internship.company if internship else '' }}" placeholder="Company Name" required />
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <input class="input" name="location" value="{{ internship.location if internship else '' }}" placeholder="Remote / Bengaluru" />
+      </div>
+      <div class="field">
+        <label>Stipend</label>
+        <input class="input" name="stipend" value="{{ internship.stipend if internship else '' }}" placeholder="₹20,000/month" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Skills required (comma separated)</label>
+      <input class="input" name="skills_required" value="{{ (internship.skills_required|join(', ')) if internship else '' }}" placeholder="Python, Flask, Git" />
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea class="input" name="description" rows="4" placeholder="Short internship description">{{ internship.description if internship else '' }}</textarea>
+    </div>
+
+    <div class="row" style="gap:10px;">
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+      <a class="btn btn-ghost" href="{{ url_for('admin.panel') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

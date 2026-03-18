@@ -1,0 +1,32 @@
+<div class="internship-card">
+  <div class="internship-card-top">
+    <div>
+      <div class="internship-title">{{ it.title }}</div>
+      <div class="internship-sub">
+        <span><i class="fa-solid fa-building"></i> {{ it.company }}</span>
+        <span class="sep">•</span>
+        <span><i class="fa-solid fa-location-dot"></i> {{ it.location }}</span>
+      </div>
+    </div>
+    <span class="badge">{{ it.stipend }}</span>
+  </div>
+
+  {% if it.description %}
+    <p class="internship-desc">{{ it.description }}</p>
+  {% endif %}
+
+  <div class="skill-row">
+    {% for s in (it.skills_required or [])[:6] %}
+      <span class="skill">{{ s }}</span>
+    {% endfor %}
+    {% if (it.skills_required or [])|length > 6 %}
+      <span class="skill">+{{ (it.skills_required|length) - 6 }} more</span>
+    {% endif %}
+  </div>
+
+  <form method="post" action="{{ url_for('main.apply', internship_id=it._id) }}" data-loading>
+    <button class="btn btn-primary btn-sm" type="submit">
+      <i class="fa-solid fa-paper-plane"></i> Apply
+    </button>
+  </form>
+</div>

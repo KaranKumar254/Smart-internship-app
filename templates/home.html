@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Home · Smart Internship{% endblock %}
+
+{% block content %}
+<div class="landing">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="pill"><i class="fa-solid fa-sparkles"></i> Smart recommendations • Light, modern UI</div>
+      <h1>Smart Internship & Career Recommendation System</h1>
+      <p class="lead">
+        Upload your resume, add skills, and instantly discover internships that match your profile.
+        Track your applications and stay organized with a professional dashboard.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">
+          Get Started <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('auth.login') }}">Login</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">Skill Match</div>
+          <div class="stat-label">MongoDB $in based recommendations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">PDF Resume</div>
+          <div class="stat-label">Upload & manage resumes securely</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">Admin Panel</div>
+          <div class="stat-label">Manage internships & applications</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="mock-header">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span class="mock-title">Recommendations</span>
+      </div>
+
+      <div class="mock-body">
+        {% for it in internships %}
+          <div class="mock-item">
+            <div class="mock-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="mock-meta">
+              <div class="mock-name">{{ it.title }}</div>
+              <div class="mock-sub">{{ it.company }} • {{ it.location }}</div>
+            </div>
+            <span class="badge">{{ it.stipend }}</span>
+          </div>
+        {% endfor %}
+        {% if internships|length == 0 %}
+          <div class="empty">No internships yet. Run seed script to insert sample data.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>How it works</h2>
+    <div class="grid-3">
+      <div class="card feature">
+        <div class="feature-icon"><i class="fa-solid fa-user-gear"></i></div>
+        <h3>Create profile</h3>
+        <p>Add skills like Python, React, SQL. Your skills power smarter matching.</p>
+      </div>
+      <div class="card feature">
+        <div class="feature-icon"><i class="fa-solid fa-file-arrow-up"></i></div>
+        <h3>Upload resume</h3>
+        <p>Upload a PDF resume for easy admin review and quick sharing.</p>
+      </div>
+      <div class="card feature">
+        <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Get recommendations</h3>
+        <p>We match skills_required using MongoDB queries and rank results by overlap.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div>
+      <h3>Perfect for a final-year B.Tech project</h3>
+      <p class="muted">Clean architecture, full-stack integration, and an admin module.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Build your profile</a>
+  </div>
+</div>
+{% endblock %}

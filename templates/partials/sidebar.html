@@ -1,0 +1,47 @@
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark"><i class="fa-solid fa-briefcase"></i></div>
+    <div>
+      <div class="brand-title">Smart Internship</div>
+      <div class="brand-subtitle">Career Recommender</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-item" href="{{ url_for('main.dashboard') }}">
+      <i class="fa-solid fa-gauge"></i>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-item" href="{{ url_for('main.profile') }}">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+    <a class="nav-item" href="{{ url_for('main.internships') }}">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Internships</span>
+    </a>
+    <a class="nav-item" href="{{ url_for('main.applications') }}">
+      <i class="fa-solid fa-file-signature"></i>
+      <span>Applications</span>
+    </a>
+
+    {% if current_user and current_user.get('role') == 'admin' %}
+      <div class="nav-divider"></div>
+      <a class="nav-item" href="{{ url_for('admin.panel') }}">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Admin</span>
+      </a>
+    {% endif %}
+  </nav>
+
+  <div class="sidebar-user">
+    <div class="avatar">{{ (current_user.get('name','U')[:1]).upper() }}</div>
+    <div class="sidebar-user-meta">
+      <div class="sidebar-user-name">{{ current_user.get('name') }}</div>
+      <div class="sidebar-user-email">{{ current_user.get('email') }}</div>
+    </div>
+    <a class="icon-btn" href="{{ url_for('auth.logout') }}" title="Logout">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </a>
+  </div>
+</aside>

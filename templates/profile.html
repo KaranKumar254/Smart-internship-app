@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Profile · Smart Internship{% endblock %}
+{% block page_title %}Profile{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Your profile</h1>
+    <p class="muted">Update skills and upload your resume (PDF only).</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2>Profile details</h2>
+      <span class="muted">Recommendations update automatically</span>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="form" data-loading>
+      <div class="field">
+        <label>Name</label>
+        <input class="input" type="text" name="name" value="{{ user.name }}" required />
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input class="input" type="email" value="{{ user.email }}" disabled />
+      </div>
+
+      <div class="field">
+        <label>Skills (comma separated)</label>
+        <textarea class="input" name="skills" rows="4" placeholder="Python, Flask, MongoDB">{{ (user.skills or []) | join(', ') }}</textarea>
+        <div class="hint">Use commas to separate skills. Example: React, Node.js, SQL</div>
+      </div>
+
+      <div class="field">
+        <label>Resume (PDF)</label>
+        <input class="input" type="file" name="resume" accept="application/pdf" />
+        {% if user.resume %}
+          <div class="hint">
+            Current: <a class="link" href="{{ url_for('main.resume_download', filename=user.resume) }}">Download resume</a>
+          </div>
+        {% else %}
+          <div class="hint">No resume uploaded yet.</div>
+        {% endif %}
+      </div>
+
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save changes</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Quick tips</h2>
+      <span class="muted">Make your profile stronger</span>
+    </div>
+
+    <div class="tip-list">
+      <div class="tip"><i class="fa-solid fa-lightbulb"></i> Add 8–15 relevant skills for better matching.</div>
+      <div class="tip"><i class="fa-solid fa-location-dot"></i> Use Internships filters to refine by location/company.</div>
+      <div class="tip"><i class="fa-solid fa-file-pdf"></i> Upload a clean, single PDF resume.</div>
+      <div class="tip"><i class="fa-solid fa-chart-line"></i> Track your application statuses in Applications.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

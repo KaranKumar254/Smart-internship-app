@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Internships · Smart Internship{% endblock %}
+{% block page_title %}Internships{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Find internships</h1>
+    <p class="muted">Search & filter by role, skills, company, and location.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="filters">
+    <form method="get" class="filters-row" data-loading>
+      <div class="field" style="flex: 2;">
+        <label>Search</label>
+        <input class="input" name="q" value="{{ filters.q }}" placeholder="Search by title or company" />
+      </div>
+      <div class="field" style="flex: 1;">
+        <label>Skill</label>
+        <input class="input" name="skill" value="{{ filters.skill }}" placeholder="e.g., Python" />
+      </div>
+      <div class="field" style="flex: 1;">
+        <label>Location</label>
+        <input class="input" name="location" value="{{ filters.location }}" placeholder="e.g., Remote" />
+      </div>
+      <div class="field" style="flex: 1;">
+        <label>Company</label>
+        <input class="input" name="company" value="{{ filters.company }}" placeholder="e.g., Nimbus" />
+      </div>
+      <div class="field" style="align-self: end;">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-filter"></i> Apply</button>
+      </div>
+      <div class="field" style="align-self: end;">
+        <a class="btn btn-ghost" href="{{ url_for('main.internships') }}">Reset</a>
+      </div>
+    </form>
+
+    <div class="filters-meta">
+      <span class="muted">Showing <b>{{ internships|length }}</b> results</span>
+    </div>
+  </div>
+</div>
+
+<div class="cards">
+  {% for it in internships %}
+    {% include 'partials/internship_card.html' %}
+  {% endfor %}
+  {% if internships|length == 0 %}
+    <div class="empty">No internships match your search. Try removing filters.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Smart Internship{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Welcome, {{ user.name }} 👋</h1>
+    <p class="muted">Your skill-based recommendations are ready.</p>
+  </div>
+
+  <div class="page-actions">
+    <a class="btn btn-ghost" href="{{ url_for('main.profile') }}"><i class="fa-solid fa-user-pen"></i> Update Profile</a>
+    <a class="btn btn-primary" href="{{ url_for('main.internships') }}"><i class="fa-solid fa-magnifying-glass"></i> Explore</a>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2>Recommended internships</h2>
+      <span class="chip">Based on: {{ (user.skills or []) | join(', ') if user.skills else 'no skills yet' }}</span>
+    </div>
+
+    <div class="cards">
+      {% for it in recommended %}
+        {% include 'partials/internship_card.html' %}
+      {% endfor %}
+      {% if recommended|length == 0 %}
+        <div class="empty">No recommendations found. Add skills in Profile to improve results.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Recent applications</h2>
+      <a class="link" href="{{ url_for('main.applications') }}">View all</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in applied[:8] %}
+            <tr>
+              <td>{{ a.internship.title }}</td>
+              <td>{{ a.internship.company }}</td>
+              <td><span class="badge badge-soft">{{ a.status }}</span></td>
+              <td class="muted">{{ a.applied_date.strftime('%d %b %Y') if a.applied_date else '' }}</td>
+            </tr>
+          {% endfor %}
+          {% if applied|length == 0 %}
+            <tr>
+              <td colspan="4" class="muted">No applications yet. Apply to internships from the Internships page.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

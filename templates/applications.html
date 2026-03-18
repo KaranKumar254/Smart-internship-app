@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Applications · Smart Internship{% endblock %}
+{% block page_title %}Applications{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Application tracking</h1>
+    <p class="muted">Monitor the status of your internship applications.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Company</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Applied</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in apps %}
+          <tr>
+            <td>
+              <div class="cell-title">{{ a.internship.title }}</div>
+              <div class="cell-sub muted">Stipend: {{ a.internship.stipend }}</div>
+            </td>
+            <td>{{ a.internship.company }}</td>
+            <td>{{ a.internship.location }}</td>
+            <td><span class="badge badge-soft">{{ a.status }}</span></td>
+            <td class="muted">{{ a.applied_date.strftime('%d %b %Y') if a.applied_date else '' }}</td>
+          </tr>
+        {% endfor %}
+        {% if apps|length == 0 %}
+          <tr><td colspan="5" class="muted">No applications found. Go to Internships and apply.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

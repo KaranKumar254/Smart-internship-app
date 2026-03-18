@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel · Smart Internship{% endblock %}
+{% block page_title %}Admin{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Admin Panel</h1>
+    <p class="muted">Manage internships, view users, and track applications.</p>
+  </div>
+
+  <div class="page-actions">
+    <a class="btn btn-primary" href="{{ url_for('admin.internship_new') }}"><i class="fa-solid fa-plus"></i> Add internship</a>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2>Internships</h2>
+      <span class="muted">Add / edit / delete</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for it in internships %}
+            <tr>
+              <td>
+                <div class="cell-title">{{ it.title }}</div>
+                <div class="cell-sub muted">Skills: {{ (it.skills_required or [])|join(', ') }}</div>
+              </td>
+              <td>{{ it.company }}</td>
+              <td>{{ it.location }}</td>
+              <td class="nowrap">
+                <a class="btn btn-ghost btn-sm" href="{{ url_for('admin.internship_edit', internship_id=it._id) }}">
+                  <i class="fa-solid fa-pen"></i>
+                </a>
+                <form method="post" action="{{ url_for('admin.internship_delete', internship_id=it._id) }}" style="display:inline" data-confirm="Delete this internship?" data-loading>
+                  <button class="btn btn-danger btn-sm" type="submit"><i class="fa-solid fa-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          {% if internships|length == 0 %}
+            <tr><td colspan="4" class="muted">No internships.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2>Users</h2>
+      <span class="muted">Registered accounts</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users[:12] %}
+            <tr>
+              <td>{{ u.name }}</td>
+              <td class="muted">{{ u.email }}</td>
+              <td><span class="badge badge-soft">{{ u.role }}</span></td>
+            </tr>
+          {% endfor %}
+          {% if users|length == 0 %}
+            <tr><td colspan="3" class="muted">No users.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 18px;">
+  <div class="card-head">
+    <h2>Applications</h2>
+    <span class="muted">Update status from here</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Internship</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in applications %}
+          <tr>
+            <td>
+              <div class="cell-title">{{ a.user.name }}</div>
+              <div class="cell-sub muted">{{ a.user.email }}</div>
+            </td>
+            <td>
+              <div class="cell-title">{{ a.internship.title }}</div>
+              <div class="cell-sub muted">{{ a.internship.company }} • {{ a.internship.location }}</div>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('admin.application_status', application_id=a._id) }}" class="inline-form" data-loading>
+                <select class="input" name="status" style="min-width: 180px;">
+                  {% for s in ['Applied','Shortlisted','Interview','Offer','Rejected'] %}
+                    <option value="{{ s }}" {% if a.status == s %}selected{% endif %}>{{ s }}</option>
+                  {% endfor %}
+                </select>
+                <button class="btn btn-primary btn-sm" type="submit"><i class="fa-solid fa-check"></i></button>
+              </form>
+            </td>
+            <td class="muted">{{ a.applied_date.strftime('%d %b %Y') if a.applied_date else '' }}</td>
+            <td></td>
+          </tr>
+        {% endfor %}
+        {% if applications|length == 0 %}
+          <tr><td colspan="5" class="muted">No applications yet.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
